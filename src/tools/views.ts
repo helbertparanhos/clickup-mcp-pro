@@ -7,13 +7,13 @@ const viewBody = z.object({
     .enum(["list", "board", "calendar", "table", "timeline", "workload", "activity", "map", "conversation", "gantt"])
     .optional()
     .describe("View type/layout (e.g. 'list', 'board', 'calendar', 'gantt')."),
-  grouping: z.record(z.any()).optional().describe("Grouping config, e.g. group tasks by status/assignee/priority."),
-  divide: z.record(z.any()).optional().describe("Column/swimlane division config for the View."),
-  sorting: z.record(z.any()).optional().describe("Sort order config (fields and direction)."),
-  filters: z.record(z.any()).optional().describe("Filter rules that decide which tasks appear in the View."),
-  columns: z.record(z.any()).optional().describe("Which columns/fields are shown and their order."),
-  team_sidebar: z.record(z.any()).optional().describe("Team sidebar display settings for the View."),
-  settings: z.record(z.any()).optional().describe("Miscellaneous View settings (e.g. show closed, me-mode)."),
+  grouping: z.record(z.string(), z.any()).optional().describe("Grouping config, e.g. group tasks by status/assignee/priority."),
+  divide: z.record(z.string(), z.any()).optional().describe("Column/swimlane division config for the View."),
+  sorting: z.record(z.string(), z.any()).optional().describe("Sort order config (fields and direction)."),
+  filters: z.record(z.string(), z.any()).optional().describe("Filter rules that decide which tasks appear in the View."),
+  columns: z.record(z.string(), z.any()).optional().describe("Which columns/fields are shown and their order."),
+  team_sidebar: z.record(z.string(), z.any()).optional().describe("Team sidebar display settings for the View."),
+  settings: z.record(z.string(), z.any()).optional().describe("Miscellaneous View settings (e.g. show closed, me-mode)."),
 });
 
 export const viewTools = [

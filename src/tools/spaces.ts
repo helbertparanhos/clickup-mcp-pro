@@ -2,7 +2,7 @@ import { z } from "zod";
 import { defineTool, teamIdParam } from "../types.js";
 
 const featuresSchema = z
-  .record(z.any())
+  .record(z.string(), z.any())
   .optional()
   .describe("Feature toggles object, e.g. { due_dates: { enabled: true }, time_tracking: { enabled: true } }. Omit to keep defaults.");
 

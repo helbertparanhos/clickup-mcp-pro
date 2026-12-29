@@ -1,5 +1,4 @@
 import { z, ZodTypeAny } from "zod";
-import { zodToJsonSchema } from "zod-to-json-schema";
 import { ClickUpClient } from "./client.js";
 
 /** MCP text content result. */
@@ -45,7 +44,19 @@ export function defineTool<S extends ZodTypeAny>(def: ToolDef<S>): ToolDef<S> {
 
 /** Build the MCP `tools` listing entry (name/description/inputSchema). */
 export function toListing(def: AnyToolDef) {
-  const jsonSchema = zodToJsonSchema(def.schema, { target: "jsonSchema7" });
+  const jsonSchema = z.toJSONSchema(def.schema, {
+    target: "draft-7",
+    io: "input",
+    unrepresentable: "any",
+    // Zod 4 omits additionalProperties on plain objects in "input" mode; keep the explicit
+    // `false` so the model does not invent fields. .catchall/.passthrough objects stay open.
+    override: (ctx) => {
+      const zdef = (ctx.zodSchema as any)._zod?.def;
+      if (zdef?.type === "object" && zdef.catchall === undefined) {
+        ctx.jsonSchema.additionalProperties = false;
+      }
+    },
+  });
   // The MCP inputSchema must be a plain JSON Schema object.
   return {
     name: def.name,

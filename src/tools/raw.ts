@@ -22,7 +22,7 @@ export const rawTool = defineTool({
       .string()
       .describe("Path after the version, starting with '/'. Example: '/team/123/space'."),
     version: z.enum(["v2", "v3"]).optional().describe("API version. Default v2."),
-    params: z.record(z.any()).optional().describe("Query string parameters."),
+    params: z.record(z.string(), z.any()).optional().describe("Query string parameters."),
     body: z.any().optional().describe("Request body (for POST/PUT/PATCH)."),
   }),
   handler: async (args, client) => {
