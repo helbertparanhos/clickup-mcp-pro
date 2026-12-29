@@ -98,7 +98,7 @@ export const listTools = [
       template_id: z.string().describe("ID of the List template to instantiate."),
       name: z.string().describe("Name for the new List."),
       options: z
-        .record(z.any())
+        .record(z.string(), z.any())
         .optional()
         .describe("Optional template import options, e.g. { return_immediately: true, content: {...} }."),
     }),

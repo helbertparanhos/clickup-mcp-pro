@@ -47,7 +47,7 @@ export const folderTools = [
       template_id: z.string().describe("ID of the Folder template to instantiate."),
       name: z.string().describe("Name for the new Folder."),
       options: z
-        .record(z.any())
+        .record(z.string(), z.any())
         .optional()
         .describe("Optional template import options, e.g. { return_immediately: true, content: {...} }."),
     }),

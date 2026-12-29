@@ -51,7 +51,7 @@ const listing = active.map(toListing);
 
 // ── Server ───────────────────────────────────────────────────────────────────
 const server = new Server(
-  { name: "clickup-mcp-pro", version: "1.0.0" },
+  { name: "clickup-mcp-pro", version: "1.0.2" },
   { capabilities: { tools: {} } }
 );
 

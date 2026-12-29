@@ -51,9 +51,9 @@ export const customFieldTools = [
     schema: z.object({
       task_id: z.string().describe("ID of the task to set the field on."),
       field_id: z.string().describe("ID of the custom field (from a get_*_custom_fields tool)."),
-      value: z.any().describe("The value to set, in the shape required by the field's type (see the tool description)."),
+      value: z.any().optional().describe("The value to set, in the shape required by the field's type (see the tool description)."),
       value_options: z
-        .record(z.any())
+        .record(z.string(), z.any())
         .optional()
         .describe("Optional extra options for the value, e.g. { time: true } to include a time component for date fields."),
       ...idAddressing,

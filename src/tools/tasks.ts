@@ -30,7 +30,7 @@ const taskWriteBody = z.object({
   custom_fields: z
     .array(z.object({
       id: z.string().describe("Custom field id."),
-      value: z.any().describe("Value in the shape required by the field's type."),
+      value: z.any().optional().describe("Value in the shape required by the field's type."),
     }))
     .optional()
     .describe("Array of custom field assignments as { id, value } objects."),
@@ -70,7 +70,7 @@ export const taskTools = [
         .array(z.object({
           field_id: z.string().describe("Custom field id to filter on."),
           operator: z.string().describe("Comparison operator, e.g. '=', '<', '>', 'IS NOT NULL'."),
-          value: z.any().describe("Value to compare against."),
+          value: z.any().optional().describe("Value to compare against."),
         }))
         .optional()
         .describe("Array of custom-field filter conditions."),
@@ -258,9 +258,9 @@ export const taskTools = [
     schema: z.object({
       task_id: z.string().describe("ID of the task to set the field on."),
       field_id: z.string().describe("ID of the custom field."),
-      value: z.any().describe("Value to set, in the shape required by the field's type (see the tool description)."),
+      value: z.any().optional().describe("Value to set, in the shape required by the field's type (see the tool description)."),
       value_options: z
-        .record(z.any())
+        .record(z.string(), z.any())
         .optional()
         .describe("Optional extra options for the value, e.g. { time: true } to include a time component for date fields."),
       ...idAddressing,
